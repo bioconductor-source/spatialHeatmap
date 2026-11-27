@@ -101,9 +101,14 @@ svg_df <- function(svg.path, feature=NULL, cores, srsc=FALSE) {
   reps <- table(tis.path)[unique(tis.path)]
   df.attr.rep <- df.attr[rep(rownames(df.attr), reps), ]
   df.attr.rep$sub.feature <- sub.feature
-  # index.all: counting groups of outlines and main shapes together.
-  # index.sub: counting groups of outlines and main shapes independently.
-  # Index: match with subfeatures in coordinates and count each subfeature together.
+  # feature: top-level feature name, derived from its title or, when no title exists, its ID.
+  # id: SVG ID of the top-level group or standalone shape.
+  # sub.feature: must be unique, label identifying a child shape within a group. For a standalone shape, it equals feature. Sub.feature uses the title when present, otherwise the ID.
+  # element: top-level SVG element type, such as g, path, rect, ellipse, or use.
+  # parent: ID of the outline or main-shape layer containing the element. 
+  # index: one global number per attribute row and coordinate shape (subfeature).
+  # index.all: one number per shape of top-level group or standalone shape across both layers (outline and main shape), counting both layers together. All children of a group share the same value.
+  # index.sub: one number per shape of top-level group or standalone shape in each layer independently, restarting in the next laer. All children of a group share the same value.
   df.attr.rep$index <- seq_along(sub.feature)
   cna.attr.sel <- c('feature', 'id', 'fill', 'stroke', 'sub.feature', 'index', 'element') 
   df.attr.rep <- df.attr.rep[, c(cna.attr.sel, setdiff(colnames(df.attr.rep), cna.attr.sel))]
@@ -149,6 +154,7 @@ svg_df <- function(svg.path, feature=NULL, cores, srsc=FALSE) {
   stroke.w <- df.attr$stroke; names(stroke.w) <- df.attr$feature
   # Extract coordinates for each path independently. If many paths are included in an SVG, coordinates or fill/stroke order errors may arise if all coordinates are extracted as a whole. If extracted independently for each path, a little errors are raised, but the speed is slow. The coordinates (e.g. all y coord) of a shape may be slightly different (usually after decimal points) with extracted in a whole (i.e. use node), but no difference is observed on ggplot-plotted shapes extracted from the two contrasting methods.
   # Test if some paths/dots are missing: identical(as.vector(unique(df$tissue)), unique(tit))
+  # x-y coordinates are extracted without feature names. The latter is incorporated after extraction.
   if (length(nodeset)==tit.len) df <- xy0(nodeset, tit, stroke.w, cores) else {
     cat('Extracting coordinates for each shape independently, which is slow ... \n')
     df.out <- cord_parent(svg.path, 'out', feature, stroke.w, cores)
@@ -160,6 +166,7 @@ svg_df <- function(svg.path, feature=NULL, cores, srsc=FALSE) {
       cat('No coordinates were extracted for these element(s):', id.no, '!\n') 
       if(!requireNamespace('dplyr', quietly=TRUE)) stop('The package "dplyr" is not detected!')
       df.attr.rep <- dplyr::filter(df.attr.rep, !id %in% id.no) 
+      tit <- tit[!tit %in% id.no]
     }
   }
   # Index: match with subfeatures in attributes.
