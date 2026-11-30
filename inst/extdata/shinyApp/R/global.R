@@ -165,7 +165,7 @@ path_br_all <- get('path_br_all', envir=asNamespace('spatialHeatmap'), inherits=
 # 'a' nodes are not removed.
 svg_attr <- get('svg_attr', envir=asNamespace('spatialHeatmap'), inherits=FALSE)
 
-svg_df <- get('svg_df', envir=asNamespace('spatialHeatmap'), inherits=FALSE)
+svg_extract <- get('svg_extract', envir=asNamespace('spatialHeatmap'), inherits=FALSE)
 
 # Separate SHMs of grob and ggplot. Different SHMs (under different SVGs) of same 'gene_condition' are indexed with suffixed of '_1', '_2', ...
 gg_shm <- get('gg_shm', envir=asNamespace('spatialHeatmap'), inherits=FALSE)

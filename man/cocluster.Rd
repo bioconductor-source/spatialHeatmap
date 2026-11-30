@@ -204,7 +204,7 @@ Winston Chang, Joe Cheng, JJ Allaire, Yihui Xie and Jonathan McPherson (2017). s
 
 Winston Chang and Barbara Borges Ribeiro (2017). shinydashboard: Create Dashboards with 'Shiny'. R package version 0.6.1. https://CRAN.R-project.org/package=shinydashboard
 
-Paul Murrell (2009). Importing Vector Graphics: The grImport Package for R. Journal of Statistical Software, 30(4), 1-37. URL http://www.jstatsoft.org/v30/i04/
+Potter S, Murrell P (2024). _grImport2: Importing 'SVG' Graphics_. doi:10.32614/CRAN.package.grImport2 <https://doi.org/10.32614/CRAN.package.grImport2>. R package version 0.3-3, <https://CRAN.R-project.org/package=grImport2>.
 
 Jeroen Ooms (2017). rsvg: Render SVG Images into PDF, PNG, PostScript, or Bitmap Arrays. R package version 1.1. https://CRAN.R-project.org/package=rsvg
 

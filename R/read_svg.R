@@ -4,7 +4,6 @@
 
 #' @param svg.path A vector of one or multiple paths of aSVG files. If multiple aSVGs, such as aSVGs depicting organs development across mutiple times, the aSVGs should be indexed with suffixes "_shm1", "_shm2", ..., such as "arabidopsis.thaliana_organ_shm1.svg", "arabidopsis.thaliana_organ_shm2.svg". 
 #' @param raster.path \itemize{ \item A vector of one or multiple paths of raster images in form of jpg or png, which are usually used as templates for creating aSVG images in \code{svg.path}. Optional (default is \code{NULL}), only applicable when superimposing raster images with SHM plots that are created from aSVG images. \item Matching raster and aSVG images is indicated by identical base names such as imageA.png and imageA.svg. The layout order in SHMs composed of multiple independent images is controlled by numbering the corresponding file pairs accordingly such as imageA_1.png and imageA_1.svg, imageB_2.png and imageB_2.svg, etc.}
-#' @param cores Number of CPUs to parse the aSVG files (default is \code{1}). 
 #' @param srsc Logical. If `TRUE`, the aSVG is considered for co-visualizing spatially resolved single-cell and bulk data, and the rotation angle of the tissue section for spatial assays will be recorded.   
 #' @return An object of \code{SVG} class, containing one or multiple aSVG instances. 
 
@@ -41,7 +40,7 @@
 #' @export
 #' @importFrom xml2 read_html
 
-read_svg <- function(svg.path, raster.path=NULL, cores=1, srsc=FALSE) {
+read_svg <- function(svg.path, raster.path=NULL, srsc=FALSE) {
     # Get SVG/raster names and order their path/name if there are multiple images.
     svg.pa.na <- img_pa_na(path.na=svg.path); svg.path <- svg.pa.na$path; svg.na <- svg.pa.na$na
     raster.na <- NULL; if (length(raster.path)==0) raster.path <- NULL
@@ -55,8 +54,8 @@ read_svg <- function(svg.path, raster.path=NULL, cores=1, srsc=FALSE) {
     cordn <- attrb <- dimen <- svg.l <- raster <- angle <- NULL
     for (i in seq_along(svg.na)) {
       cat('Parsing:', svg.na[i], '...', '\n') # '... \n' renders two new lines.
-      cores <- deter_core(cores, svg.pa=svg.path[i]); cat('CPU cores:', cores, '\n')
-      svg.lis <- svg_df(svg.path=svg.path[i], feature=NULL, cores=cores, srsc=srsc)
+      # cores <- deter_core(cores, svg.pa=svg.path[i]); cat('CPU cores:', cores, '\n')
+      svg.lis <- svg_extract(svg.path=svg.path[i], feature=NULL, srsc=srsc)
       if (is.character(svg.lis)) {
         msg <- paste0(svg.na[i], ': ', svg.lis)
         warning(msg); return(msg) 

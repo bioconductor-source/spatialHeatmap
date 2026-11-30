@@ -1,3 +1,5 @@
+Changes in version 2.20.0 (2025-11-28)
+ 1. Replaced grImport with grImport2 to extract coordinates from SVG images without requiring Ghostscript.
 Changes in version 2.19.1 (2025-05-05)
  1. Removed the rols package and developed custom internal functions for retrieving tissue ontology. 
  2. Removed the scran and scuttle packages, and related functions are replaced with counterparts in bluster and scrapper respectively.
