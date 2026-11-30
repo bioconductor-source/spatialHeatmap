@@ -1,7 +1,7 @@
 Package: spatialHeatmap
 Type: Package
 Title: spatialHeatmap: Visualizing Spatial Assays in Anatomical Images and Large-Scale Data Extensions
-Version: 2.20.0
+Version: 2.21.0
 Date: 2026-11-28
 Authors@R: c(
   person(given="Jianhai", family="Zhang", role=c("aut", "trl", "cre"), email="jzhan067@ucr.edu", comment=""),
